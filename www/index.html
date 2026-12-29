@@ -1,11 +1,493 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RYULZ DOWNLOADER</title>
+<meta name="author" content="RYULZ">
+<style>
+:root{--bg:#ffd600;--fg:#000;--mute:#333;--soft:#fff;--blue:#1d4ed8;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;transition:background .3s,color .3s}
+main{max-width:620px;margin:auto;padding:20px 16px 48px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border:2px solid var(--fg);border-radius:10px;background:var(--bg);color:var(--fg);font:600 14px system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--fg);transition:transform .15s,box-shadow .15s}
+button:hover,.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--fg)}
+button:active,.btn:active{transform:translate(3px,3px);box-shadow:none}
+.on,.primary{background:var(--fg);color:var(--bg)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:22px}
+nav button{flex:0 0 calc(50% - 5px)}
+@media(min-width:600px){nav button{flex-basis:calc(25% - 7.5px)}}
+nav button:last-child{flex:0 0 100%;}
+input{width:100%;padding:14px;border:2px solid var(--fg);border-radius:10px;background:var(--soft);color:var(--fg);font-size:16px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+#out{margin-top:24px}
+.card{border:2px solid var(--fg);border-radius:14px;padding:14px;display:grid;gap:12px;animation:up .35s ease}
+.card img,.card video{width:100%;max-height:360px;object-fit:contain;border-radius:8px;background:var(--soft)}
+audio{width:100%}
+h2{font-size:18px;overflow-wrap:anywhere}p{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.spin{width:36px;height:36px;margin:auto;border:4px solid var(--soft);border-top-color:var(--fg);border-radius:50%;animation:r .7s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{-webkit-tap-highlight-color:transparent}
+button,.btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+::selection{background:var(--fg);color:var(--bg)}
+button,.btn{background:#fff;border-width:3px;box-shadow:4px 4px 0 #000;font-weight:800}
+.on,.primary{background:var(--blue);color:#fff}
+input{border-width:3px;box-shadow:4px 4px 0 #000}
+.card{background:#fff;border-width:3px;box-shadow:7px 7px 0 #000}
+.card img,.card video,.spin{background-color:#fff}
+.spin{border-color:#fff;border-top-color:var(--blue)}
+.dev{margin-top:44px;display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border:3px solid #000;border-radius:14px;box-shadow:7px 7px 0 var(--blue)}
+.ava{width:56px;height:56px;flex:none;display:grid;place-items:center;background:var(--blue);color:#fff;border:3px solid #000;border-radius:50%;font:900 28px system-ui}
+.dev b{display:block;font-size:24px;font-weight:900;letter-spacing:.04em}
+.dev span{font-size:13px;color:var(--mute)}
+.dev svg{margin-left:auto;width:28px;height:28px}
+#api{display:flex;width:100%;margin-bottom:18px}
+#api i{width:14px;height:14px;flex:none;border:2px solid #000;border-radius:50%;background:#ffd600}
+#api[data-s=on] i{background:#16a34a}
+#api[data-s=off] i{background:#dc2626}
+body{background-image:radial-gradient(#0003 1.5px,transparent 1.5px);background-size:18px 18px}
+.tape{overflow:hidden;background:#000;color:#ffd600;font-weight:800;padding:8px 0;margin-bottom:22px;rotate:-1.5deg;white-space:nowrap}
+.tape div{display:flex;width:max-content;animation:jalan 18s linear infinite}
+@keyframes jalan{to{transform:translateX(-50%)}}
+nav button svg{box-sizing:content-box;padding:5px;border:2px solid #000;border-radius:8px;background:#ffd600;color:#000}
+nav button.on svg{background:#fff}
+.ava{rotate:-8deg}
+.dev{background:repeating-linear-gradient(135deg,#fff 0 14px,#eef2ff 14px 28px)}
+nav button{justify-content:flex-start;padding-left:14px;padding-right:8px;white-space:nowrap}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding:22px 16px;background:#fffdf5;color:#141414;border:3px solid #141414;border-radius:24px;box-shadow:6px 6px 0 #141414}
+.logo{width:58px;height:58px;flex:none;display:grid;place-items:center;background:#ffca28;border:3px solid #141414;border-radius:8px;box-shadow:3px 3px 0 #141414;font-size:24px;font-weight:900}
+h1{font-size:clamp(19px,6vw,30px);font-weight:900;line-height:1.15;letter-spacing:.02em}
+.sub{white-space:nowrap;font-size:clamp(9px,2.9vw,14px);margin:4px 0 10px;font-weight:800;text-transform:uppercase;color:#555}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;background:#fff;border:2px solid #141414;border-radius:12px;box-shadow:3px 3px 0 #141414;font-size:13px;font-weight:800;text-transform:uppercase}
+.badge i{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#1488f5;color:#fff;font-style:normal}
+h1{white-space:nowrap;font-size:clamp(14px,4.9vw,30px);letter-spacing:0}
+.label{display:inline-block;margin-bottom:18px;padding:8px 16px;background:#ff9eae;color:#141414;border:3px solid #141414;box-shadow:5px 5px 0 #141414;font-weight:900;text-transform:uppercase}
+nav button:nth-child(3n+2) svg{background:#ff9eae}
+nav button:nth-child(3n) svg{background:#8fc5ff}
+nav button.on svg{background:#fff}
+.card[hidden],pre[hidden]{display:none}
+#devBtn,#devBox,#devBox button,#devBox input{text-transform:uppercase;font-weight:900}
+#devBtn,#devBox{background:#1d4ed8;color:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000}
+#devBox button{background:#fff;color:#000}
+#devBox .primary{background:#ffd600}
+#devBox input{background:#fff;color:#000;margin:0}
+#devBox p{color:#fff}
+
+/* PREMIUM MOTION */
+body{overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,transparent,#ffffff55,transparent,#1d4ed833,transparent);animation:ambient 18s linear infinite}
+@keyframes ambient{to{transform:rotate(360deg)}}
+header,.card,.dev,.label,.badge{animation:riseIn .65s cubic-bezier(.2,.8,.2,1) both}
+header{animation-delay:.05s}
+.tape{animation:tapeIn .7s ease both}
+nav button{transition:transform .22s,box-shadow .22s,background .22s}
+nav button:hover{transform:translateY(-4px) scale(1.02)}
+nav button.on{animation:selectPop .28s ease}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-2px);box-shadow:9px 11px 0 #000}
+.logo{position:relative;animation:logoFloat 3s ease-in-out infinite}
+.logo:after{content:"";position:absolute;inset:-7px;border:2px solid #1d4ed8;border-radius:12px;opacity:.55;animation:ringPulse 2s ease-out infinite}
+button:disabled{opacity:.65;cursor:wait;filter:saturate(.7)}
+.spin{width:46px;height:46px;border-width:5px;border-top-color:#1d4ed8;border-right-color:#ff9eae;box-shadow:0 0 0 7px #1d4ed81c,0 0 22px #1d4ed866;animation:r .75s linear infinite}
+.loading-wrap{display:grid;justify-items:center;gap:13px;padding:25px 12px;text-align:center}
+.loading-title{font-weight:900;letter-spacing:.08em}
+.loading-sub{font-size:12px;color:#555}
+.loading-bar{height:8px;width:min(240px,80%);overflow:hidden;border:2px solid #111;border-radius:99px;background:#eee}
+.loading-bar i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#1d4ed8,#ff9eae,#1d4ed8);animation:loadSweep 1.15s ease-in-out infinite}
+#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#ffd600;transition:opacity .55s,visibility .55s}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+.boot-inner{display:grid;justify-items:center;gap:14px;padding:30px;text-align:center}
+.boot-logo{width:78px;height:78px;display:grid;place-items:center;background:#fff;border:4px solid #111;border-radius:20px;box-shadow:7px 7px 0 #111;font-size:38px;font-weight:1000;animation:bootBounce 1s ease-in-out infinite}
+.boot-name{font-size:clamp(22px,7vw,32px);font-weight:1000;letter-spacing:.04em}
+.boot-line{width:180px;height:7px;background:#fff;border:2px solid #111;border-radius:99px;overflow:hidden}
+.boot-line i{display:block;width:35%;height:100%;background:#1d4ed8;animation:loadSweep .9s ease-in-out infinite}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tapeIn{from{opacity:0;transform:translateX(-25px) rotate(-1.5deg)}to{opacity:1;transform:translateX(0) rotate(-1.5deg)}}
+@keyframes selectPop{50%{transform:scale(1.04)}}
+@keyframes logoFloat{50%{transform:translateY(-5px) rotate(-5deg)}}
+@keyframes ringPulse{0%{transform:scale(.88);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+@keyframes loadSweep{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@keyframes bootBounce{50%{transform:translateY(-8px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){#boot{display:none}.loading-bar i{animation:none;width:100%}}
+
+
+/* RYULZ INTRO — polish loading only; keep the existing palette */
+#boot{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#fff4a6 0%,#ffd600 48%,#f0b900 100%);color:#101010}
+#boot:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(#111 1px,transparent 1px),linear-gradient(90deg,#111 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+#boot:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #1112;border-radius:50%;box-shadow:0 0 0 30px #11108,0 0 0 62px #11106;animation:introPulse 3.4s ease-in-out infinite;z-index:-1}
+.boot-inner{width:min(90vw,370px);gap:14px;padding:32px 25px;background:#fffdf4;border:2px solid #111;border-radius:28px;box-shadow:8px 9px 0 #111;position:relative;z-index:1;animation:introCard .75s cubic-bezier(.2,.8,.2,1) both}
+.boot-inner:before{content:"";position:absolute;inset:7px;border:1px solid #1112;border-radius:21px;pointer-events:none}
+.boot-mark{width:116px;height:116px;position:relative;display:grid;place-items:center;background:transparent;border:0;border-radius:0;box-shadow:none;animation:markHover 2.8s ease-in-out infinite}
+.boot-mark:before{content:"";position:absolute;inset:8px;border:2px solid #155eef55;border-radius:50%;box-shadow:0 0 22px #155eef22,inset 0 0 18px #155eef12;animation:ringPulse 2.6s ease-in-out infinite alternate}
+.boot-mark:after{content:"";position:absolute;inset:-3px;border:1px dashed #155eef77;border-radius:50%;animation:orbitSpin 11s linear infinite}
+.boot-mark span{position:relative;z-index:1;font-size:88px;font-weight:1000;line-height:.9;letter-spacing:-.13em;margin-right:10px;color:#155eef;background:linear-gradient(145deg,#0b3cae 8%,#2674ff 48%,#7bb5ff 75%,#155eef 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 5px 0 #10182820)}
+.boot-mark i{position:absolute;width:10px;height:10px;right:7px;top:20px;z-index:2;border-radius:50%;background:#ffd600;border:2px solid #fff;box-shadow:0 0 0 4px #ffd60033,0 0 15px #ffd60088}
+.boot-name{font-size:clamp(23px,7vw,31px);font-weight:1000;letter-spacing:-.055em;line-height:1}
+.boot-name b{color:#1d4ed8}
+.boot-tag{font-size:10px;letter-spacing:.25em;font-weight:900;color:#666}
+.boot-status{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10px;font-weight:900;letter-spacing:.08em;color:#333}
+.boot-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 #16a34a66;animation:dotBeat 1.2s infinite}
+.boot-line{width:100%;height:10px;margin-top:4px;background:#e6e6e6;border:2px solid #111;border-radius:99px;box-shadow:2px 2px 0 #111;overflow:hidden}
+.boot-line i{display:block;width:0;height:100%;background:linear-gradient(90deg,#1d4ed8,#69a5ff,#1d4ed8);background-size:200% 100%;border-radius:99px;animation:introProgress 5s linear forwards,barShine 1.5s linear infinite}
+.boot-foot{font-size:9px;font-weight:900;letter-spacing:.2em;color:#777}
+.boot-foot span{color:#1d4ed8;padding:0 5px}
+.boot-orbit{position:absolute;border:1px solid #1113;border-radius:50%;pointer-events:none}
+.orbit-one{width:245px;height:245px;animation:orbitSpin 16s linear infinite}
+.orbit-two{width:290px;height:290px;border-style:dashed;animation:orbitSpin 24s linear infinite reverse}
+@keyframes introProgress{from{width:0}to{width:100%}}
+@keyframes barShine{to{background-position:200% 0}}
+@keyframes introCard{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes markHover{50%{transform:translateY(-5px) scale(1.035)}}
+@keyframes introPulse{50%{transform:scale(1.08);opacity:.55}}
+@keyframes dotBeat{50%{box-shadow:0 0 0 7px #16a34a00,0 0 12px #16a34a}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+#boot.done .boot-inner{transform:translateY(-8px) scale(.97);opacity:0;transition:transform .35s ease,opacity .35s ease}
+@media(prefers-reduced-motion:reduce){#boot:after,.boot-orbit,.boot-mark,.boot-dot,.boot-line i{animation:none!important}.boot-line i{width:100%}}
+
+
+/* LOADING LOGO R — clean premium redesign; loading screen only */
+#boot .boot-orbit{display:none}
+#boot .boot-mark{
+ width:112px;height:112px;display:grid;place-items:center;position:relative;
+ background:#101010;border:3px solid #ffd600;border-radius:28px;
+ box-shadow:0 10px 0 #101010,0 0 0 7px #1d4ed822;
+ animation:markHover 2.8s ease-in-out infinite;
+}
+#boot .boot-mark:before{
+ content:"";position:absolute;inset:7px;border:1px solid #1d4ed8;border-radius:19px;
+}
+#boot .boot-mark:after{
+ content:"";position:absolute;right:17px;bottom:17px;width:25px;height:7px;
+ background:#ffd600;border-radius:8px;transform:rotate(-45deg);
+ box-shadow:0 0 0 3px #101010;
+}
+#boot .boot-mark span{
+ z-index:1;display:block;margin:0 7px 5px 0;
+ font-family:Arial Black,Impact,system-ui,sans-serif;font-size:82px;font-weight:1000;
+ font-style:normal;line-height:1;letter-spacing:-.1em;color:#fff;
+ -webkit-text-fill-color:#fff;background:none;filter:none;transform:none;
+ text-shadow:3px 3px 0 #1d4ed8;
+}
+#boot .boot-mark i{display:none}
+#boot .boot-inner{gap:16px}
+#boot .boot-name{letter-spacing:-.04em}
+#boot .boot-tag{letter-spacing:.22em}
+@media(prefers-reduced-motion:reduce){#boot .boot-mark{animation:none}}
+
+
+/* RYULZ R MARK — refined geometric monogram; loading screen only */
+#boot .boot-mark{
+ width:148px;height:148px;display:grid;place-items:center;position:relative;
+ background:#fffdf4;border:2px solid #d7e2ff;border-radius:34px;
+ box-shadow:0 7px 0 #1112;
+ animation:markHover 3.4s ease-in-out infinite;
+}
+#boot .boot-mark:before{content:none}
+#boot .boot-mark:after{content:none}
+#boot .boot-r-symbol{
+ width:128px;height:128px;position:relative;z-index:1;overflow:visible;
+ filter:drop-shadow(2px 3px 0 #1112);
+}
+#boot .boot-mark span,#boot .boot-mark i{display:none}
+@media(prefers-reduced-motion:reduce){#boot .boot-mark{animation:none}}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+<div id="boot" aria-label="Memuat RYULZ Downloader">
+ <div class="boot-orbit orbit-one"></div><div class="boot-orbit orbit-two"></div>
+ <div class="boot-inner">
+  <div class="boot-mark" aria-label="RYULZ logo R">
+   <svg class="boot-r-symbol" viewBox="0 0 140 140" role="img" aria-hidden="true">
+    <path fill="#111111" d="M25 13H77C111 13 130 31 130 60C130 82 117 97 94 103L130 132H88L59 101H52V132H25V13Z"/>
+    <path fill="#ffd600" d="M52 40V77H75C91 77 101 70 101 58C101 46 91 40 75 40H52Z"/>
+    <path fill="#1d4ed8" d="M76 96H96L130 132H88L64 105Z"/>
+    <path d="M31 20H74" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".95"/>
+   </svg>
+  </div>
+  <div class="boot-name">RYULZ <b>DOWNLOADER</b></div>
+  <div class="boot-tag">MUSIC · VIDEO · FILE</div>
+  <div class="boot-status"><span class="boot-dot"></span> MENYIAPKAN PENGALAMAN TERBAIK</div>
+  <div class="boot-line"><i></i></div>
+  <div class="boot-foot">PLEASE WAIT <span>•</span> 2026</div>
+ </div>
+</div>
+<main>
+<header>
+<div class="logo" aria-hidden="true">R</div>
+<div><h1>RYULZ DOWNLOADER</h1>
+<p class="sub">Music, video &amp; file downloader</p>
+<div class="badge">Developer <b>RYULZ</b> <i>✓</i></div></div>
+</header>
+<div id="info" class="card" hidden></div>
+<div class="tape" aria-hidden="true"><div><span>TikTok ★ Instagram ★ Spotify ★ CapCut ★ Apple Music ★ MediaFire ★ Pinterest ★&nbsp;</span><span>TikTok ★ Instagram ★ Spotify ★ CapCut ★ Apple Music ★ MediaFire ★ Pinterest ★&nbsp;</span></div></div>
+<button type="button" id="api" aria-live="polite"><i></i><span></span></button>
+<div class="label">Pilih layanan</div>
+<nav id="tabs"></nav>
+<form id="form">
+<input id="url" type="url" required aria-label="Link">
+<div class="row"><button type="button" id="paste"></button><button class="primary" id="go"></button></div>
+</form>
+<div id="out" aria-live="polite"></div>
+<footer class="dev">
+<div class="ava" aria-hidden="true">R</div>
+<div><b>RYULZ</b><span>Developer RYULZ DOWNLOADER</span></div>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+</footer>
+<button type="button" id="devBtn" style="display:flex;width:100%;margin-top:18px">Panel developer</button>
+<div id="devBox" class="card" hidden style="margin-top:18px">
+<form id="login" style="display:grid;gap:10px"><input id="pw" type="password" placeholder="Password developer" aria-label="Password developer" autocomplete="off"><button class="primary">Masuk</button><p id="pwMsg" role="alert"></p></form>
+<div id="tools" hidden style="display:grid;gap:12px">
+<input id="note" placeholder="Tulis pengumuman" aria-label="Pengumuman">
+<button type="button" id="save">Simpan pengumuman</button>
+<button type="button" id="out2">Keluar</button>
+</div></div>
+</main>
+<script>
+const P={
+dl:'M12 3v12m-5-5 5 5 5-5M4 21h16',
+music:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+cam:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17.5 6.5h0',
+cut:'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 4 8 16M8 8l12 12',
+play:'M6 4l14 8-14 8z',
+wave:'M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4',
+file:'M6 2h8l5 5v15H6zM14 2v6h5',
+pin:'M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12M12 8v4',
+clip:'M9 3h6v4H9zM9 5H5v16h14V5h-4'};
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const S=[
+['Apple Music','applemusic','music','music.apple.com'],
+['Instagram','sanapsave','cam','instagram.com'],
+['CapCut','capcut','cut','capcut.com'],
+['TikTok','snaptik/','play','tiktok.com'],
+['Spotify','spotify','wave','open.spotify.com'],
+['MediaFire','mediafire','file','mediafire.com'],
+['Pinterest','pin','pin','pin.it']];
+const $=id=>document.getElementById(id);
+let cur=0,run=0;
+
+
+function pick(i){
+ cur=i;run++;
+ [...$('tabs').children].forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});
+ $('url').value='';$('url').placeholder='Tempel link '+S[i][3];$('out').textContent='';$('go').disabled=false;
+}
+S.forEach((s,i)=>{
+ const b=document.createElement('button');
+ b.type='button';b.innerHTML=icon(s[2])+s[0];b.onclick=()=>pick(i);$('tabs').append(b);
+});
+$('paste').innerHTML=icon('clip')+'Tempel';
+$('go').innerHTML=icon('dl')+'Ambil file';
+$('paste').onclick=async()=>{
+ try{$('url').value=(await navigator.clipboard.readText()).trim()}
+ catch(e){$('url').focus();message('Browser memblokir tombol Tempel. Tempel manual di kolom link.')}
+};
+
+/* API langsung: proxy pihak ketiga dihapus karena Corsproxy meminta API key. */
+function hasPayload(v,depth=0){
+ if(depth>8||v==null)return false;
+ if(Array.isArray(v))return v.some(x=>hasPayload(x,depth+1));
+ if(typeof v==='string')return /^https?:\/\//i.test(v.trim());
+ if(typeof v!=='object')return false;
+ const keys=Object.keys(v).map(k=>k.toLowerCase());
+ if(keys.some(k=>['download_links','media','audio','video','images','url','download_url','downloadurl','direct_url','directurl','result','data'].includes(k)))return true;
+ return Object.values(v).some(x=>hasPayload(x,depth+1));
+}
+async function getJSON(u){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
+ try{
+  const r=await fetch(u,{headers:{'Accept':'application/json'},cache:'no-store',signal:c.signal});
+  const body=await r.text();let j;
+  try{j=JSON.parse(body)}catch(e){throw new Error('HTTP '+r.status+': respons server bukan JSON. '+body.slice(0,160))}
+  window.lastJSON=j;
+  const explicitFail=j.success===false||j.ok===false||j.status===false||j.error===true;
+  const statusText=String(j.status||j.message||'').toLowerCase();
+  const accepted=j.success===true||j.ok===true||j.status===true||['success','ok','200'].includes(statusText)||hasPayload(j);
+  if(!r.ok)throw new Error('HTTP '+r.status+': '+(j.message||j.error||body.slice(0,160)));
+  if(explicitFail||!accepted)throw new Error(j.message||j.error||'API mengirim respons yang tidak dikenali: '+body.slice(0,180));
+  return j;
+ }catch(e){
+  if(e.name==='AbortError')throw new Error('Waktu tunggu API habis. Coba lagi.');
+  if(e instanceof TypeError)throw new Error('Koneksi/CORS API gagal. Server API perlu mengizinkan akses browser.');
+  throw e;
+ }finally{clearTimeout(t)}
+}
+
+/* Ubah setiap bentuk JSON menjadi satu format */
+function convert(id,j){
+ const d=j.data||{},r={title:d.title||j.title||j.caption||S[cur][0],thumb:d.thumbnail||j.thumbnail,info:[],files:[],preview:d.preview};
+ const add=(url,label,type,name)=>{if(/^https?:\/\//i.test(url||''))r.files.push({url,label,type,name})};
+ if(id==='applemusic'){
+  r.info=[d.album,d.published,d.audio&&d.audio.size];
+  add(d.audio&&d.audio.url,'Unduh MP3','audio',d.audio&&d.audio.filename);
+ }else if(id==='sanapsave'){
+  const m=j.media||{};
+  let all=['video','image','audio','other'].flatMap(k=>(m[k]||[]).map(x=>({...x,kind:k})));
+  const full=all.filter(x=>!/\/thumb\?/.test(x.url));
+  if(full.length)all=full;
+  r.title=(j.meta&&j.meta.caption)||'Media Instagram';
+  r.thumb=all[0]&&all[0].kind==='image'?all[0].url:null;
+  all.forEach((x,i)=>add(x.url,'Unduh '+({video:'video',image:'foto',audio:'audio',other:'file'})[x.kind]+' '+(i+1),x.kind,x.filename));
+ }else if(id==='snaptik/'){
+  (j.download_links||[]).forEach(x=>add(x.url,x.type.replace('Download','Unduh'),/mp3/i.test(x.type)?'audio':'video'));
+ }else if(id==='pin'){
+  const a=[].concat(j.data||[]);
+  r.thumb=a[0]&&a[0].url;
+  a.forEach(x=>add(x.url,'Unduh '+(x.width?x.width+'×'+x.height:'media')));
+ }else{
+  if(id==='spotify')r.info=[d.artist,d.duration];
+  if(id==='mediafire'){
+   r.info=[d.size||d.filesize,d.mime||d.type];
+   /* Tampilkan nama utama file MediaFire dari metadata API, termasuk
+      jika metadata dibungkus di dalam object/array. */
+   const nameKeys=['filename','file_name','filetitle','file_title','name','title'];
+   const findMainName=(v)=>{
+    if(!v||typeof v!=='object')return '';
+    for(const k of nameKeys){
+     const val=v[k];
+     if(typeof val==='string'&&val.trim()&&!/^https?:\/\//i.test(val))return val.trim();
+    }
+    for(const val of Object.values(v)){
+     if(val&&typeof val==='object'){const found=findMainName(val);if(found)return found;}
+    }
+    return '';
+   };
+   const mainName=findMainName(j);
+   if(mainName)r.title=mainName;
+   /* API MediaFire dapat mengirim URL dengan nama properti berbeda atau
+      membungkus data di dalam object/array. Ambil hanya URL unduhan yang
+      tampak seperti file, bukan URL halaman MediaFire atau thumbnail. */
+   const seen=new Set();
+   const walk=(v,key='')=>{
+    if(!v)return;
+    if(Array.isArray(v)){v.forEach(x=>walk(x,key));return}
+    if(typeof v==='object'){
+     for(const [k,val] of Object.entries(v))walk(val,k.toLowerCase());
+     return;
+    }
+    if(typeof v==='string' && /^https?:\/\//i.test(v)){
+     const k=key.toLowerCase();
+     if(/thumb|image|preview|avatar|cover/.test(k))return;
+     if(/download|direct|link|url|file/.test(k) || /download\.php|\.zip(?:[?#]|$)|\.rar(?:[?#]|$)|\.pdf(?:[?#]|$)|\.(?:mp[34]|jpg|jpeg|png|mp4)(?:[?#]|$)/i.test(v)){
+      if(!seen.has(v) && !/mediafire\.com\/(?:file\/[^/?#]+)?(?:\?|$)/i.test(v)){seen.add(v);add(v,'Unduh file','file',mainName)}
+     }
+    }
+   };
+   walk(j);
+  }
+  if(!r.files.length)add(d.url||d.download_url||d.link||j.url||j.download_url||j.link,id==='capcut'?'Unduh video':id==='spotify'?'Unduh MP3':'Unduh file',id==='capcut'?'video':'');
+ }
+ if(!r.files.length){
+  const seen=new Set(),skip=/thumb|thumbnail|avatar|cover|preview|poster|profile/;
+  const walk=(v,key='',depth=0)=>{
+   if(depth>8||v==null)return;
+   if(Array.isArray(v)){v.forEach(x=>walk(x,key,depth+1));return}
+   if(typeof v==='object'){for(const [k,val] of Object.entries(v))walk(val,k.toLowerCase(),depth+1);return}
+   if(typeof v!=='string'||!/^https?:\/\//i.test(v)||skip.test(key))return;
+   if(/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(v)&&!/download|file/i.test(key))return;
+   if(!seen.has(v)){seen.add(v);add(v,'Unduh '+(r.files.length+1),/mp3|audio/i.test(key)?'audio':'video',findFilename(j));}
+  };
+  walk(j);
+ }
+ if(!r.title||r.title===S[cur][0])r.title=findFilename(j)||r.title;
+ return r;
+}
+
+function findFilename(v,depth=0){
+ if(depth>8||!v||typeof v!=='object')return '';
+ for(const k of ['filename','file_name','filetitle','file_title','name']){const x=v[k];if(typeof x==='string'&&x.trim()&&!/^https?:\/\//i.test(x))return x.trim()}
+ for(const x of Object.values(v)){if(x&&typeof x==='object'){const n=findFilename(x,depth+1);if(n)return n}}
+ return '';
+}
+
+function el(tag,props,parent){
+ const e=Object.assign(document.createElement(tag),props);
+ parent.append(e);return e;
+}
+function message(text){
+ $('out').textContent='';
+ el('p',{textContent:text},el('div',{className:'card'},$('out')));
+}
+function show(r){
+ $('out').textContent='';
+ const c=el('div',{className:'card'},$('out'));
+ if(r.thumb)el('img',{src:r.thumb,alt:'Pratinjau',referrerPolicy:'no-referrer',onerror(){this.remove()}},c);
+ el('h2',{textContent:r.title},c);
+ const info=r.info.filter(Boolean).join(', ');
+ if(info)el('p',{textContent:info},c);
+ if(/^https:\/\//.test(r.preview||''))el('audio',{controls:true,src:r.preview},c);
+ r.files.forEach(f=>{
+  const a=el('a',{className:'btn primary',href:f.url,target:'_blank',rel:'noopener noreferrer',referrerPolicy:'no-referrer',download:f.name||''},c);
+  a.innerHTML=icon('dl');a.append(f.label);
+ });
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();
+ const raw=$('url').value.trim();
+ if(!/^https?:\/\//i.test(raw)){message('Masukkan link lengkap yang diawali http:// atau https://');return}
+ const id=S[cur][1],me=++run;
+ $('go').disabled=true;
+ $('out').innerHTML='<div class="card loading-wrap" role="status"><div class="spin" aria-hidden="true"></div><div class="loading-title">SEDANG MEMPROSES</div><div class="loading-sub">Menghubungkan ke layanan '+S[cur][0]+'...</div><div class="loading-bar"><i></i></div></div>';
+ try{
+  const j=await getJSON('https://api.nexadev.my.id/api/'+id+'?url='+encodeURIComponent(raw));
+  if(me!==run)return;
+  const r=convert(id,j);
+  r.files.length?show(r):message('API merespons, tetapi tidak mengirim tautan unduhan. Coba link lain atau endpoint layanan ini mungkin belum mendukung tautan tersebut.');
+ }catch(err){
+  if(me===run)message('Gagal mengambil data. Buka file ini di Chrome, lalu coba lagi. Detail: '+err.message);
+ }
+ if(me===run)$('go').disabled=false;
+};
+pick(0);
+window.addEventListener('load',()=>setTimeout(()=>$('boot').classList.add('done'),5000));
+/* Suara klik tanpa file audio */
+let ac;
+document.addEventListener('click',e=>{
+ if(!e.target.closest('button,.btn'))return;
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type='square';
+  o.frequency.setValueAtTime(900,t);
+  o.frequency.exponentialRampToValueAtTime(300,t+.05);
+  g.gain.setValueAtTime(.12,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+.06);
+  o.connect(g).connect(ac.destination);
+  o.start(t);o.stop(t+.07);
+ }catch(err){}
+},true);
+/* Status server API (tidak menguji tiap layanan) */
+async function cekAPI(){
+ const b=$('api'),set=(st,text)=>{b.dataset.s=st;b.querySelector('span').textContent=text};
+ set('cek','Status API: mengecek...');
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),10000),mulai=Date.now();
+ try{
+  await fetch('https://api.nexadev.my.id/',{mode:'no-cors',cache:'no-store',signal:c.signal});
+  set('on','Server API: online ('+(Date.now()-mulai)+' ms)');
+ }catch(e){set('off','Server API: tidak terjangkau. Ketuk untuk cek ulang')}
+ finally{clearTimeout(t)}
+}
+$('api').onclick=cekAPI;
+cekAPI();
+</script>
+<script>
+/* Panel developer (kunci sederhana, hanya berlaku di perangkat ini) */
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
+(()=>{
+const g=id=>document.getElementById(id),KEY="UllVTFoxMjM0NQ==";
+const note=t=>{g('info').textContent=t;g('info').hidden=!t;g('info').style.marginBottom='18px'};
+const open=ok=>{g('login').hidden=ok;g('login').style.display=ok?'none':'grid';g('tools').hidden=!ok;g('tools').style.display=ok?'grid':'none'};
+note(store('note')||'');open(false);
+g('devBtn').onclick=()=>g('devBox').hidden=!g('devBox').hidden;
+g('login').onsubmit=e=>{e.preventDefault();const ok=btoa(unescape(encodeURIComponent(g('pw').value)))===KEY;g('pw').value='';g('pwMsg').textContent=ok?'':'Password salah.';if(ok){g('note').value=store('note')||'';open(true)}};
+g('save').onclick=()=>{const t=g('note').value.trim();store('note',t);note(t)};
+g('out2').onclick=()=>open(false);
+})();
+</script>
 </body>
 </html>
